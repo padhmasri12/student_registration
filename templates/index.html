@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal Gateway</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .gateway-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 { color: #333; margin-bottom: 30px; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: background 0.2s;
+        }
+        .btn-student { background-color: #007bff; }
+        .btn-student:hover { background-color: #0056b3; }
+        .btn-admin { background-color: #28a745; }
+        .btn-admin:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <div class="gateway-container">
+        <h1>University Portal</h1>
+        <p>Please select your access portal:</p>
+    
+        <!-- Just a regular HTML link, no curly braces -->
+        <a href="http://127.0.0.1:5002/signup" class="btn btn-student">Student Portal</a>
+    
+        <!-- Just a regular HTML link, no curly braces -->
+        <a href="http://127.0.0.1:5002/admin/dashboard" class="btn btn-admin">Admin Portal</a>
+    </div>
+
+</body>
+</html>

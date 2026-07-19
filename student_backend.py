@@ -12,8 +12,8 @@ students_database = {}
 
 @app.route('/')
 def home():
-    """Renders the signup page automatically as the front door."""
-    return render_template('student_signup.html')
+    """Renders the main selection landing page (Student vs Admin)."""
+    return render_template('index.html')
 
 @app.route('/signup')
 def signup_page():
@@ -35,7 +35,7 @@ def dashboard():
     student_data = students_database.get(email)
     
     # Safely get enrolled courses list, default to empty list if none chosen yet
-    enrolled = student_data.get('enrolled_courses', [])
+    enrolled = student_data.get('enrolled_courses', []) if student_data else []
     
     return render_template('student_dashboard.html', student=student_data, email=email, enrolled_courses=enrolled)
 
@@ -68,7 +68,9 @@ def checkout_page():
             student_data['enrolled_courses'] = selected_subjects
             print(f"\n[COURSES LOCKED VIA FORM] {student_data['name']} enrolled in: {selected_subjects}")
 
-    return render_template('student_payment.html', name=student_data['name'])
+    # Safety Check: Fallback gracefully if student data doesn't exist in memory yet
+    student_name = student_data['name'] if student_data else "Student"
+    return render_template('student_payment.html', name=student_name)
 
 # 2. API Endpoint: Marks the student's account as paid
 @app.route('/api/process-payment', methods=['POST'])
@@ -94,7 +96,7 @@ def registration_receipt():
         
     email = session['student_email']
     student_data = students_database.get(email)
-    enrolled = student_data.get('enrolled_courses', [])
+    enrolled = student_data.get('enrolled_courses', []) if student_data else []
     
     return render_template('registration_receipt.html', student=student_data, email=email, enrolled_courses=enrolled)
 
