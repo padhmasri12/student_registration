@@ -4,58 +4,189 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>University Portal Gateway</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f4f7f6;
+            background: #0f172a;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+        }
+
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
             height: 100vh;
-            margin: 0;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
         }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8fafc;
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 40px 24px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hide screen scrollbars */
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
         .gateway-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             text-align: center;
-            max-width: 400px;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
-        h1 { color: #333; margin-bottom: 30px; }
+
+        /* App Decorative Logo Element */
+        .app-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 24px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3), inset 0 2px 4px rgba(255,255,255,0.4);
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+        }
+        .app-logo:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+        .app-logo i {
+            color: white;
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+        }
+
+        h1 { 
+            color: #1e293b; 
+            font-size: 26px; 
+            font-weight: 800; 
+            margin-bottom: 8px; 
+            text-shadow: 1px 2px 2px rgba(0,0,0,0.05);
+        }
+
+        p {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
         .btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             width: 100%;
-            padding: 15px;
-            margin: 15px 0;
-            font-size: 18px;
-            font-weight: bold;
+            padding: 18px;
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: 700;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 18px;
             cursor: pointer;
             text-decoration: none;
             box-sizing: border-box;
-            transition: background 0.2s;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
-        .btn-student { background-color: #007bff; }
-        .btn-student:hover { background-color: #0056b3; }
-        .btn-admin { background-color: #28a745; }
-        .btn-admin:hover { background-color: #218838; }
+
+        .btn i {
+            font-size: 18px;
+            text-shadow: 1px 2px 2px rgba(0,0,0,0.15);
+        }
+
+        /* Neumorphic 3D Pop Out Student Button */
+        .btn-student { 
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); 
+            box-shadow: 0 5px 0 #1e40af, 0 10px 15px rgba(59, 130, 246, 0.3);
+        }
+        .btn-student:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(59, 130, 246, 0.4);
+        }
+        .btn-student:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #1e40af, 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Neumorphic 3D Pop Out Admin Button */
+        .btn-admin { 
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); 
+            box-shadow: 0 5px 0 #15803d, 0 10px 15px rgba(34, 197, 94, 0.3);
+        }
+        .btn-admin:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #15803d, 0 12px 20px rgba(34, 197, 94, 0.4);
+        }
+        .btn-admin:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #15803d, 0 2px 4px rgba(0,0,0,0.2);
+        }
     </style>
 </head>
 <body>
 
-    <div class="gateway-container">
-        <h1>University Portal</h1>
-        <p>Please select your access portal:</p>
-    
-        <!-- Just a regular HTML link, no curly braces -->
-        <a href="http://127.0.0.1:5002/signup" class="btn btn-student">Student Portal</a>
-    
-        <!-- Just a regular HTML link, no curly braces -->
-        <a href="http://127.0.0.1:5002/admin/dashboard" class="btn btn-admin">Admin Portal</a>
+    <!-- Device Container Frame -->
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+            
+            <div class="gateway-container">
+                <!-- App 3D Logo Header -->
+                <div class="app-logo">
+                    <i class="fa-solid fa-university"></i>
+                </div>
+                
+                <h1>University Portal</h1>
+                <p>Please select your access portal:</p>
+            
+                <!-- Student Portal Button -->
+                <a href="http://127.0.0.1:5002/signup" class="btn btn-student">
+                    <i class="fa-solid fa-user-graduate"></i> Student Portal
+                </a>
+            
+                <!-- Admin Portal Button -->
+                <a href="http://127.0.0.1:5002/admin/dashboard" class="btn btn-admin">
+                    <i class="fa-solid fa-user-shield"></i> Admin Portal
+                </a>
+            </div>
+
+        </div>
     </div>
 
 </body>

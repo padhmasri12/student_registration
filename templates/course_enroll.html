@@ -4,176 +4,406 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Course Enrollment</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f0f2f5; color: #333; min-height: 100vh; }
-        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .navbar a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 700px; margin: 40px auto; padding: 0 20px; }
-        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        h2 { color: #4a148c; margin-bottom: 10px; }
-        p.desc { color: #666; margin-bottom: 25px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        .subject-row { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 12px; transition: all 0.2s; cursor: pointer; }
-        .subject-row:hover { border-color: #667eea; background: #fafdff; }
-        .subject-row input[type="checkbox"] { width: 20px; height: 20px; margin-right: 15px; cursor: pointer; }
+        body {
+            background: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+        }
+
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 30px 60px -15px rgba(51, 65, 85, 0.3);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 45px 0 22px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* High Fidelity Application Mini Navbar Component */
+        .app-nav {
+            background: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+        }
+        .app-nav h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-nav h2 i {
+            color: #3b82f6;
+        }
+        
+        /* 3D Back Navigation Button */
+        .back-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 6px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 0 #cbd5e1;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .back-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #cbd5e1;
+            color: #2563eb;
+            background: #eff6ff;
+            border-color: #dbeafe;
+        }
+        .back-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0px 0 #cbd5e1;
+        }
+
+        /* Main Container Content Panel Layout */
+        .content-body {
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header-title {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 2px;
+        }
+        .header-desc {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        /* Premium Bright Neumorphic Elective Selection Layouts */
+        .subject-row { 
+            background: #ffffff;
+            margin-bottom: 12px; 
+            display: flex; 
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px; 
+            border-radius: 18px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04), inset 0 1px 2px rgba(255,255,255,0.8);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .subject-row:hover {
+            transform: translateY(-2px) scale(1.01);
+            border-color: #3b82f6;
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Modernized Custom Checkbox Scale Options */
+        .subject-row input[type="checkbox"] { 
+            accent-color: #2563eb;
+            width: 20px; 
+            height: 20px; 
+            cursor: pointer; 
+            flex-shrink: 0;
+        }
+        
         .subject-details { flex-grow: 1; }
-        .subject-name { font-weight: bold; font-size: 16px; color: #111; }
-        .subject-code { font-size: 13px; color: #777; }
+        .subject-name { font-weight: 700; font-size: 14px; color: #1e293b; line-height: 1.3; margin-bottom: 2px; }
+        .subject-code { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Timetable Container Glassmorphism Block Panel */
+        .timetable-preview-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+            border: 1px solid #e2e8f0;
+            margin: 10px 0;
+        }
+        .timetable-preview-card h3 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
         
-        .btn { display: block; width: 100%; text-align: center; background: linear-gradient(to right, #667eea, #764ba2); color: white; border: none; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; box-shadow: 0 4px 12px rgba(118, 75, 162, 0.2); }
-        .btn:hover { background: linear-gradient(to right, #5a71df, #6b4097); }
-        #message { text-align: center; margin-top: 15px; font-weight: bold; }
+        /* Table Structure Refinement inside Phone View */
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 12px;
+        }
+        .preview-table th {
+            background-color: #f8fafc;
+            color: #64748b;
+            padding: 8px 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .preview-table td {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .day-badge {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Colorful 3D Pop Out Confirmation Action Push Button */
+        .btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1e40af, 0 12px 20px rgba(59, 130, 246, 0.25);
+            transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e40af, 0 15px 24px rgba(59, 130, 246, 0.35);
+        }
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #1e40af, 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #message { text-align: center; margin-top: 15px; font-weight: 700; font-size: 14px; }
     </style>
 </head>
 <body>
 
-<div class="navbar">
-    <h2>Course Registration</h2>
-    <a href="/dashboard">← Back to Dashboard</a>
-</div>
-
-<div class="container">
-    <div class="card">
-        <h2>Select Elective Subjects</h2>
-        <p class="desc">Choose the subjects you wish to enroll in for the upcoming semester (Maximum 3).</p>
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
         
-        <form id="enrollmentForm" action="/checkout" method="POST">
-            <!-- Course 1 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Python Web Development" id="sub1">
-                <div class="subject-details">
-                    <div class="subject-name">Python Web Development (Flask/Django)</div>
-                    <div class="subject-code">CS-401 • 4 Credits</div>
-                </div>
-            </div>
+        <!-- Application Top Navigation Bar -->
+        <div class="app-nav">
+            <h2><i class="fa-solid fa-layer-group"></i> Registration</h2>
+            <a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+        </div>
+
+        <!-- Main Enrollment UI Wrapper Form -->
+        <div class="content-body">
+            <h2 class="header-title">Elective Elects</h2>
+            <p class="header-desc">Choose the subjects you wish to enroll in for the upcoming semester (Maximum 3).</p>
             
-            <!-- Course 2 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Database Management Systems" id="sub2">
-                <div class="subject-details">
-                    <div class="subject-name">Database Management Systems (SQL)</div>
-                    <div class="subject-code">CS-402 • 4 Credits</div>
+            <form id="enrollmentForm" action="/checkout" method="POST">
+                <!-- Course 1 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Python Web Development" id="sub1">
+                    <div class="subject-details">
+                        <div class="subject-name">Python Web Development (Flask/Django)</div>
+                        <div class="subject-code">CS-401 • 4 Credits</div>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Course 3 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Introduction to AI & Data Science" id="sub3">
-                <div class="subject-details">
-                    <div class="subject-name">Introduction to AI & Data Science</div>
-                    <div class="subject-code">CS-403 • 3 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 4 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Cloud Computing & DevOps" id="sub4">
-                <div class="subject-details">
-                    <div class="subject-name">Cloud Computing & DevOps (AWS/Docker)</div>
-                    <div class="subject-code">CS-404 • 3 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 5 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Cyber Security Essentials" id="sub5">
-                <div class="subject-details">
-                    <div class="subject-name">Cyber Security & Ethical Hacking</div>
-                    <div class="subject-code">CS-405 • 4 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 6 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Mobile App Development" id="sub6">
-                <div class="subject-details">
-                    <div class="subject-name">Mobile App Development (Flutter/React Native)</div>
-                    <div class="subject-code">CS-406 • 3 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 7 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Advanced Machine Learning" id="sub7">
-                <div class="subject-details">
-                    <div class="subject-name">Advanced Machine Learning & Neural Networks</div>
-                    <div class="subject-code">CS-407 • 4 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 8 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="UI/UX Design Fundamentals" id="sub8">
-                <div class="subject-details">
-                    <div class="subject-name">UI/UX Design Fundamentals (Figma/Adobe XD)</div>
-                    <div class="subject-code">CS-408 • 2 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 9 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Blockchain Architecture" id="sub9">
-                <div class="subject-details">
-                    <div class="subject-name">Blockchain Architecture & Smart Contracts</div>
-                    <div class="subject-code">CS-409 • 3 Credits</div>
-                </div>
-            </div>
-
-            <!-- Course 10 -->
-            <div class="subject-row">
-                <input type="checkbox" name="subjects" value="Software Testing & QA" id="sub10">
-                <div class="subject-details">
-                    <div class="subject-name">Software Testing & Quality Assurance</div>
-                    <div class="subject-code">CS-410 • 3 Credits</div>
-                </div>
-            </div>
-
-            <!-- Live Schedule Preview Container (Cleaned up, no extra buttons) -->
-            <div class="timetable-preview-card" style="margin: 25px 0; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e1bee7;">
-                <h3 style="color: #4a148c; font-size: 16px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
-                    📅 Live Schedule Preview (<span id="selected-count">0</span> Selected)
-                </h3>
                 
-                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-                    <thead>
-                        <tr style="background-color: #f3e5f5; color: #4a148c;">
-                            <th style="padding: 10px; border-bottom: 2px solid #e1bee7;">Course</th>
-                            <th style="padding: 10px; border-bottom: 2px solid #e1bee7;">Day</th>
-                            <th style="padding: 10px; border-bottom: 2px solid #e1bee7;">Time</th>
-                            <th style="padding: 10px; border-bottom: 2px solid #e1bee7;">Room</th>
-                        </tr>
-                    </thead>
-                    <tbody id="live-timetable-body">
-                        <tr>
-                            <td colspan="4" style="text-align: center; color: #888; padding: 20px;">
-                                Select electives above to instantly preview your weekly routine setup.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                <!-- Course 2 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Database Management Systems" id="sub2">
+                    <div class="subject-details">
+                        <div class="subject-name">Database Management Systems (SQL)</div>
+                        <div class="subject-code">CS-402 • 4 Credits</div>
+                    </div>
+                </div>
 
-            <!-- Your original working button untouched -->
-            <button type="submit" class="btn">Confirm Enrollment</button>
-        </form>
-        <div id="message"></div>
+                <!-- Course 3 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Introduction to AI & Data Science" id="sub3">
+                    <div class="subject-details">
+                        <div class="subject-name">Introduction to AI & Data Science</div>
+                        <div class="subject-code">CS-403 • 3 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Cloud Computing & DevOps" id="sub4">
+                    <div class="subject-details">
+                        <div class="subject-name">Cloud Computing & DevOps (AWS/Docker)</div>
+                        <div class="subject-code">CS-404 • 3 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Cyber Security Essentials" id="sub5">
+                    <div class="subject-details">
+                        <div class="subject-name">Cyber Security & Ethical Hacking</div>
+                        <div class="subject-code">CS-405 • 4 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Mobile App Development" id="sub6">
+                    <div class="subject-details">
+                        <div class="subject-name">Mobile App Development (Flutter/React Native)</div>
+                        <div class="subject-code">CS-406 • 3 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 7 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Advanced Machine Learning" id="sub7">
+                    <div class="subject-details">
+                        <div class="subject-name">Advanced Machine Learning & Neural Networks</div>
+                        <div class="subject-code">CS-407 • 4 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 8 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="UI/UX Design Fundamentals" id="sub8">
+                    <div class="subject-details">
+                        <div class="subject-name">UI/UX Design Fundamentals (Figma/Adobe XD)</div>
+                        <div class="subject-code">CS-408 • 2 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 9 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Blockchain Architecture" id="sub9">
+                    <div class="subject-details">
+                        <div class="subject-name">Blockchain Architecture & Smart Contracts</div>
+                        <div class="subject-code">CS-409 • 3 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Course 10 -->
+                <div class="subject-row">
+                    <input type="checkbox" name="subjects" value="Software Testing & QA" id="sub10">
+                    <div class="subject-details">
+                        <div class="subject-name">Software Testing & Quality Assurance</div>
+                        <div class="subject-code">CS-410 • 3 Credits</div>
+                    </div>
+                </div>
+
+                <!-- Live Schedule Preview Container Panel -->
+                <div class="timetable-preview-card">
+                    <h3><i class="fa-solid fa-calendar-week" style="color:#2563eb;"></i> Live Preview (<span id="selected-count">0</span>)</h3>
+                    
+                    <table class="preview-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Day</th>
+                                <th>Room</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-timetable-body">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: #94a3b8; padding: 15px; font-weight: 500;">
+                                    Select electives above to instantly preview your weekly routine setup.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fa-solid fa-circle-check"></i> Confirm Enrollment
+                </button>
+            </form>
+            <div id="message"></div>
+        </div>
+
     </div>
 </div>
 
 <script>
     // 1. Expanded matrix containing all courses
     const scheduleMatrix = {
-        "Python Web Development": { day: "Mon & Wed", time: "10:30 AM - 12:00 PM", room: "Lab 1 (Block B)" },
-        "Database Management Systems": { day: "Tue & Thu", time: "02:00 PM - 03:30 PM", room: "Lab 4 (Block A)" },
-        "Introduction to AI & Data Science": { day: "Mon & Wed", time: "09:00 AM - 10:30 AM", room: "Lab 3 (Block A)" },
-        "Cloud Computing & DevOps": { day: "Tue & Thu", time: "09:00 AM - 10:30 AM", room: "Seminar Rm B" },
-        "Cyber Security Essentials": { day: "Friday", time: "09:00 AM - 12:00 PM", room: "Security Cell" },
-        "Mobile App Development": { day: "Tue & Thu", time: "11:00 AM - 12:30 PM", room: "Tech Hall 1" },
-        "Advanced Machine Learning": { day: "Mon & Wed", time: "01:30 PM - 03:00 PM", room: "PG Lab 2" },
-        "UI/UX Design Fundamentals": { day: "Mon", time: "03:30 PM - 05:30 PM", room: "Design Studio" },
-        "Blockchain Architecture": { day: "Thu", time: "03:30 PM - 06:30 PM", room: "Innovation Hub" },
-        "Software Testing & QA": { day: "Friday", time: "01:30 PM - 04:30 PM", room: "Main Computing Lab" }
+        "Python Web Development": { day: "Mon & Wed", time: "10:30 AM", room: "L1" },
+        "Database Management Systems": { day: "Tue & Thu", time: "02:00 PM", room: "L4" },
+        "Introduction to AI & Data Science": { day: "Mon & Wed", time: "09:00 AM", room: "L3" },
+        "Cloud Computing & DevOps": { day: "Tue & Thu", time: "09:00 AM", room: "Sem B" },
+        "Cyber Security Essentials": { day: "Friday", time: "09:00 AM", room: "Sec Cell" },
+        "Mobile App Development": { day: "Tue & Thu", time: "11:00 AM", room: "Hall 1" },
+        "Advanced Machine Learning": { day: "Mon & Wed", time: "01:30 PM", room: "PGL 2" },
+        "UI/UX Design Fundamentals": { day: "Mon", time: "03:30 PM", room: "Studio" },
+        "Blockchain Architecture": { day: "Thu", time: "03:30 PM", room: "Hub" },
+        "Software Testing & QA": { day: "Friday", time: "01:30 PM", room: "MCL" }
     };
 
     // 2. Updates the Live Preview Timetable
@@ -186,20 +416,19 @@
         tbody.innerHTML = "";
         
         if (checkboxes.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #888; padding: 20px;">Select electives above to instantly preview your weekly routine setup.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 15px; font-weight: 500;">Select electives above to instantly preview your weekly routine setup.</td></tr>`;
             return;
         }
         
         checkboxes.forEach(box => {
             const courseName = box.value;
-            const info = scheduleMatrix[courseName] || { day: "TBD", time: "Flexible Hours", room: "Online" };
+            const info = scheduleMatrix[courseName] || { day: "TBD", time: "Flex", room: "Online" };
             
             const row = `
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 10px; font-weight: 600; color: #333;">${courseName}</td>
-                    <td style="padding: 10px;"><span style="background: #e8eaf6; color: #3f51b5; padding: 2px 6px; border-radius: 4px; font-size: 12px;">${info.day}</span></td>
-                    <td style="padding: 10px; color: #555;">⏰ ${info.time}</td>
-                    <td style="padding: 10px; color: #666;">📍 ${info.room}</td>
+                <tr>
+                    <td style="font-weight: 700; color: #334155;">${courseName}</td>
+                    <td><span class="day-badge">${info.day}</span><br><span style="color:#64748b; font-size:10px;">⏰ ${info.time}</span></td>
+                    <td style="color: #475569; font-weight:700;"><i class="fa-solid fa-location-dot" style="color:#94a3b8; font-size:10px;"></i> ${info.room}</td>
                 </tr>
             `;
             tbody.innerHTML += row;
@@ -211,13 +440,24 @@
         const checkboxes = document.querySelectorAll('input[type="checkbox"]');
         const form = document.getElementById('enrollmentForm');
 
+        // Make the whole card row clickable for UX convenience
+        document.querySelectorAll('.subject-row').forEach(row => {
+            row.addEventListener('click', (e) => {
+                if (e.target.type !== 'checkbox') {
+                    const chk = row.querySelector('input[type="checkbox"]');
+                    chk.checked = !chk.checked;
+                    chk.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+
         checkboxes.forEach(checkbox => {
             checkbox.addEventListener('change', () => {
                 const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
                 
                 // Enforce the strict 3-course limit immediately when clicking
                 if (checkedCount > 3) {
-                    checkbox.checked = false; // Uncheck the 4th item
+                    checkbox.checked = false; 
                     alert("⚠️ Enrollment Cap Reached: You can select a maximum of 3 courses only.");
                     return;
                 }
@@ -241,11 +481,9 @@
                     alert("You can only select up to 3 courses.");
                     return;
                 }
-                // Allowed to submit to Python backend smoothly now!
             });
         }
 
-        // Run once on load to populate existing state
         updateLiveTimetable();
     });
 </script>

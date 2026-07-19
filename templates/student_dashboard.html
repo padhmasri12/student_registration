@@ -4,99 +4,373 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #f0f2f5; color: #333; min-height: 100vh; }
         
-        /* Navbar Styling */
-        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .navbar h2 { font-size: 22px; }
-        .logout-btn { background: rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
-        .logout-btn:hover { background: rgba(255,255,255,0.4); }
+        body {
+            background: radial-gradient(circle at top left, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+        }
 
-        /* Container Layout */
-        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-        .welcome-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; }
-        .welcome-card h1 { color: #4a148c; margin-bottom: 5px; }
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 30px 60px -15px rgba(51, 65, 85, 0.3);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 45px 0 22px 0; /* padding handling for customized nested navbar element */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* High Fidelity Application Mini Navbar Component */
+        .app-nav {
+            background: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+        }
+        .app-nav h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-nav h2 i {
+            color: #3b82f6;
+        }
         
-        /* Dashboard Grid Cards */
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        @media(max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        /* 3D Logout Button */
+        .logout-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 6px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 0 #cbd5e1;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logout-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #cbd5e1;
+            color: #ef4444;
+            background: #fef2f2;
+            border-color: #fee2e2;
+        }
+        .logout-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0px 0 #cbd5e1;
+        }
+
+        /* Main Screen Container Layout */
+        .content-body {
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Welcome Presentation Header Banner Card */
+        .welcome-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            padding: 20px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25), inset 0 2px 4px rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-card::after {
+            content: "\f19d";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -15px;
+            bottom: -20px;
+            font-size: 90px;
+            color: rgba(255, 255, 255, 0.1);
+        }
+        .welcome-card h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+        .welcome-card p {
+            font-size: 12px;
+            opacity: 0.9;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Glassmorphic Neumorphic Dashboard Blocks */
+        .panel-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04), inset 0 1px 2px rgba(255,255,255,0.8);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
         
-        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .card h3 { color: #764ba2; margin-bottom: 15px; border-bottom: 2px solid #f0f2f5; padding-bottom: 8px; }
+        .panel-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .panel-card h3 i {
+            color: #2563eb;
+        }
+
+        /* Clean Profile Key-Value Grid Presentation UI */
+        .info-group {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .info-group:last-child {
+            margin-bottom: 0;
+        }
+        .info-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        /* 3D Premium Dynamic Color Badges for System Status Checks */
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 12px;
+            margin-top: 4px;
+            text-align: center;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+        }
         
-        /* Profile Info List */
-        .info-group { margin-bottom: 12px; display: flex; justify-content: space-between; font-size: 15px; }
-        .info-label { font-weight: bold; color: #666; }
-        .info-value { color: #111; }
-        
-        /* Status Badge */
-        .badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; background: #ffeeba; color: #856404; }
-        
-        .action-btn { display: block; text-align: center; background: #667eea; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px; transition: background 0.3s; }
-        .action-btn:hover { background: #5a71df; }
+        /* Interactive dynamic layout handling for pending or approved string states */
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+        .status-approved {
+            background: #dcfce7;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Course Presentation Lists Container */
+        .subject-list {
+            margin-top: 10px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .subject-list li {
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            border-left: 4px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Ultra-Colorful 3D Action Push Button Mechanics */
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 15px;
+            box-shadow: 0 5px 0 #1e40af, 0 8px 15px rgba(59, 130, 246, 0.2);
+            transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-align: center;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(59, 130, 246, 0.3);
+        }
+        .action-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #1e40af, 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .alert-message {
+            margin: 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .text-error { color: #ef4444; }
+        .text-success { color: #16a34a; }
     </style>
 </head>
 <body>
 
-<div class="navbar">
-    <h2>University Portal</h2>
-    <a href="/logout" class="logout-btn">Logout</a>
-</div>
-
-<div class="container">
-    <div class="welcome-card">
-        <h1>Welcome, {{ student.name }}!</h1>
-        <p>Manage your university registration profile and courses here.</p>
-    </div>
-
-    <div class="grid">
-        <!-- Profile details card -->
-        <div class="card">
-            <h3>Student Profile</h3>
-            <div class="info-group">
-                <span class="info-label">Roll Number:</span>
-                <span class="info-value">{{ student.roll_no }}</span>
-            </div>
-            <div class="info-group">
-                <span class="info-label">Email:</span>
-                <span class="info-value">{{ email }}</span>
-            </div>
-            <div class="info-group">
-                <span class="info-label">Department:</span>
-                <span class="info-value">
-                    {% if student.course == 'CSE' %}Computer Science & Engineering
-                    {% elif student.course == 'ECE' %}Electronics & Communication
-                    {% elif student.course == 'IT' %}Information Technology
-                    {% else %}{{ student.course }}{% endif %}
-                </span>
-            </div>
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+        
+        <!-- Application Top Navigation Bar -->
+        <div class="app-nav">
+            <h2><i class="fa-solid fa-graduation-cap"></i> Portal</h2>
+            <a href="/logout" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </div>
 
-        <!-- System Status & Enrolled Courses Card -->
-        <div class="card">
-            <h3>Registration & Courses</h3>
-            <div class="info-group" style="margin-top: 10px;">
-                <span class="info-label">Current Status:</span>
-                <span class="badge">{{ student.status }}</span>
+        <!-- Scrollable Dashboard Body Components -->
+        <div class="content-body">
+            
+            <!-- Dynamic Greeting Header Card -->
+            <div class="welcome-card">
+                <h1>Welcome, {{ student.name }}!</h1>
+                <p>Manage your university registration profile and academic course logs here.</p>
+            </div>
+
+            <!-- Student Profile Information Panel -->
+            <div class="panel-card">
+                <h3><i class="fa-solid fa-address-card"></i> Student Profile</h3>
+                
+                <div class="info-group">
+                    <span class="info-label">Roll Number</span>
+                    <span class="info-value">{{ student.roll_no }}</span>
+                </div>
+                
+                <div class="info-group">
+                    <span class="info-label">Email Address</span>
+                    <span class="info-value">{{ email }}</span>
+                </div>
+                
+                <div class="info-group">
+                    <span class="info-label">Department</span>
+                    <span class="info-value">
+                        {% if student.course == 'CSE' %}Computer Science & Engineering
+                        {% elif student.course == 'ECE' %}Electronics & Communication
+                        {% elif student.course == 'IT' %}Information Technology
+                        {% else %}{{ student.course }}{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <!-- System Verification and Course Registration Tracker Panel -->
+            <div class="panel-card">
+                <h3><i class="fa-solid fa-check-to-slot"></i> Status & Courses</h3>
+                
+                <div class="info-group">
+                    <span class="info-label">Current Status</span>
+                    <div>
+                        <!-- Applies contextual class styling programmatically matching backend processing labels -->
+                        <span class="badge {% if student.status == 'Approved' %}status-approved{% else %}status-pending{% endif %}">
+                            <i class="fa-solid {% if student.status == 'Approved' %}fa-circle-check{% else %}fa-circle-notch fa-spin{% endif %}"></i> 
+                            {{ student.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 15px 0;">
+
+                <span class="info-label" style="display:block; margin-bottom: 6px;">Enrolled Subjects</span>
+                
+                {% if enrolled_courses %}
+                    <ul class="subject-list">
+                        {% for course in enrolled_courses %}
+                            <li><i class="fa-solid fa-book-bookmark" style="color:#3b82f6;"></i> {{ course }}</li>
+                        {% endfor %}
+                    </ul>
+                    <div class="alert-message text-success" style="margin-top: 12px;">
+                        <i class="fa-solid fa-square-check"></i> Courses locked for this semester.
+                    </div>
+                {% else %}
+                    <div class="alert-message text-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> No courses selected yet!
+                    </div>
+                    <a href="/enroll-courses" class="action-btn">
+                        <i class="fa-solid fa-list-check"></i> Select Courses
+                    </a>
+                {% endif %}
             </div>
             
-            <hr style="border: 0; border-top: 2px solid #f0f2f5; margin: 20px 0;">
-
-            <h4>Enrolled Subjects:</h4>
-            {% if enrolled_courses %}
-                <ul style="margin-top: 10px; padding-left: 20px; color: #333; line-height: 1.6;">
-                    {% for course in enrolled_courses %}
-                        <li><strong>{{ course }}</strong></li>
-                    {% endfor %}
-                </ul>
-                <p style="margin-top: 15px; font-size: 13px; color: green; font-weight: bold;">✓ 3 Courses successfully locked for this semester.</p>
-            {% else %}
-                <p style="margin: 10px 0; color: #cc0000; font-size: 14px;">⚠️ No courses selected yet!</p>
-                <a href="/enroll-courses" class="action-btn">Proceed to Course Selection</a>
-            {% endif %}
         </div>
+
     </div>
 </div>
 

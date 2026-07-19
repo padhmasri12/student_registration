@@ -4,108 +4,269 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Portal - Sign Up</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 100vh;
+            background: #cbd5e1;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
         }
-        .form-container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
             width: 100%;
-            max-width: 450px;
-            transition: transform 0.3s ease;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 30px 60px -15px rgba(51, 65, 85, 0.3);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
         }
-        .form-container:hover { transform: translateY(-5px); }
-        h2 { text-align: center; color: #4a148c; margin-bottom: 8px; font-size: 28px; }
-        p.subtitle { text-align: center; color: #777; margin-bottom: 24px; font-size: 14px; }
-        .input-group { margin-bottom: 18px; position: relative; }
-        label { display: block; margin-bottom: 6px; color: #333; font-weight: 600; font-size: 14px; }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 45px 22px 22px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .form-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Colorful Accent App Logo Group */
+        .logo-badge {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 20px;
+            margin: 15px auto 12px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3), inset 0 2px 4px rgba(255,255,255,0.4);
+            transform: rotate(-6deg);
+        }
+        .logo-badge i {
+            color: white;
+            font-size: 28px;
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #0f172a; 
+            margin-bottom: 4px; 
+            font-size: 26px; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        p.subtitle { 
+            text-align: center; 
+            color: #64748b; 
+            margin-bottom: 25px; 
+            font-size: 13px; 
+            font-weight: 500;
+        }
+
+        /* Premium Bright Neumorphic Input Cards */
+        .input-group { 
+            background: #ffffff;
+            margin-bottom: 14px; 
+            display: flex; 
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 16px; 
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), inset 0 1px 2px rgba(255,255,255,0.8);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s, box-shadow 0.25s;
+        }
+        .input-group:focus-within {
+            transform: translateY(-2px) scale(1.02);
+            border-color: #3b82f6;
+            box-shadow: 0 8px 20px -3px rgba(59, 130, 246, 0.2), inset 0 1px 1px rgba(255,255,255,0.1);
+        }
+
+        .label-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2563eb; 
+            font-weight: 700; 
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .label-wrapper i {
+            font-size: 12px;
+        }
+
         input, select {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 6px;
+            padding: 4px 0 2px 0;
+            border: none;
+            background: transparent;
             font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
             outline: none;
-            transition: border-color 0.3s ease;
         }
-        input:focus, select:focus { border-color: #667eea; }
+        input::placeholder {
+            color: #94a3b8;
+        }
+        
+        select option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        /* Colorful 3D Pop Out Push Button */
         .btn {
-            background: linear-gradient(to right, #667eea, #764ba2);
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
             color: white;
             border: none;
-            padding: 14px;
+            padding: 16px;
             width: 100%;
-            border-radius: 6px;
+            border-radius: 18px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
-            transition: all 0.3s ease;
-            margin-top: 10px;
+            box-shadow: 0 5px 0 #1e40af, 0 12px 20px rgba(59, 130, 246, 0.25);
+            transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
         }
         .btn:hover {
-            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.5);
-            background: linear-gradient(to right, #5a71df, #6b4097);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e40af, 0 15px 24px rgba(59, 130, 246, 0.35);
         }
-        .footer-text { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
-        .footer-text a { color: #764ba2; text-decoration: none; font-weight: bold; }
-        .footer-text a:hover { text-decoration: underline; }
-        #message { text-align: center; margin-top: 15px; font-weight: bold; }
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #1e40af, 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .footer-text { 
+            text-align: center; 
+            margin-top: 25px; 
+            font-size: 13px; 
+            color: #64748b; 
+            font-weight: 500;
+        }
+        .footer-text a { 
+            color: #ef4444; 
+            text-decoration: none; 
+            font-weight: 700; 
+            transition: text-shadow 0.2s;
+        }
+        .footer-text a:hover { 
+            text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+            text-decoration: underline;
+        }
+        
+        #message { 
+            text-align: center; 
+            margin-top: 15px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            min-height: 22px;
+        }
     </style>
 </head>
 <body>
 
-<div class="form-container">
-    <h2>Create Account</h2>
-    <p class="subtitle">Join the student registration system</p>
-    
-    <form id="signupForm">
-        <div class="input-group">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" placeholder="John Doe" required>
-        </div>
-        <div class="input-group">
-            <label for="rollNo">Roll Number / Student ID</label>
-            <input type="text" id="rollNo" placeholder="STU12345" required>
-        </div>
-        <div class="input-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="name@university.com" required>
-        </div>
-        <div class="input-group">
-            <label for="course">Department / Course</label>
-            <select id="course" required>
-                <option value="" disabled selected>Choose your department</option>
-                <option value="CSE">Computer Science & Engineering</option>
-                <option value="ECE">Electronics & Communication</option>
-                <option value="IT">Information Technology</option>
-            </select>
-        </div>
-        <div class="input-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="••••••••" required>
-        </div>
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
         
-        <button type="submit" class="btn">Register Student</button>
-    </form>
-    
-    <div id="message"></div>
-    <p class="footer-text">Already registered? <a href="/login">Login here</a></p>
+        <div class="form-container">
+            <!-- Bright Blue Logo Header -->
+            <div class="logo-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <h2>Create Account</h2>
+            <p class="subtitle">Join the student registration system</p>
+            
+            <form id="signupForm">
+                <div class="input-group">
+                    <div class="label-wrapper"><i class="fa-solid fa-user"></i> Full Name</div>
+                    <input type="text" id="fullName" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <div class="label-wrapper"><i class="fa-solid fa-id-card-clip"></i> Roll Number / ID</div>
+                    <input type="text" id="rollNo" placeholder="STU12345" required>
+                </div>
+                <div class="input-group">
+                    <div class="label-wrapper"><i class="fa-solid fa-envelope-open-text"></i> Email Address</div>
+                    <input type="email" id="email" placeholder="name@university.com" required>
+                </div>
+                <div class="input-group">
+                    <div class="label-wrapper"><i class="fa-solid fa-atom"></i> Department / Course</div>
+                    <select id="course" required>
+                        <option value="" disabled selected hidden>Choose your department</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="IT">Information Technology</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <div class="label-wrapper"><i class="fa-solid fa-key"></i> Password</div>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fa-solid fa-paper-plane"></i> Register Student
+                </button>
+            </form>
+            
+            <div id="message"></div>
+            <!-- Change href="/student_login.html" to href="/login" -->
+            <p class="footer-text">Already registered? <a href="/login">Login here</a></p>
+        </div>
+
+    </div>
 </div>
 
 <script>
     document.getElementById('signupForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const msg = document.getElementById('message');
-        msg.style.color = "orange";
+        msg.style.color = "#ea580c";
         msg.innerText = "Processing registration...";
 
         const payload = {
@@ -125,15 +286,15 @@
             const data = await response.json();
             
             if(response.ok) {
-                msg.style.color = "green";
-                msg.innerText = "Registration successful! Redirecting...";
+                msg.style.color = "#16a34a";
+                msg.innerText = "✔ Registration successful! Redirecting...";
                 setTimeout(() => { window.location.href = '/login'; }, 2000);
             } else {
-                msg.style.color = "red";
+                msg.style.color = "#dc2626";
                 msg.innerText = data.error || "Signup failed.";
             }
         } catch (err) {
-            msg.style.color = "red";
+            msg.style.color = "#dc2626";
             msg.innerText = "Server connection error.";
         }
     });

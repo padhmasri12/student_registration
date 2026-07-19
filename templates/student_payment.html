@@ -4,72 +4,315 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tuition Payment Gateway</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f0f2f5; color: #333; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .payment-container { max-width: 450px; width: 100%; background: white; padding: 35px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-        h2 { color: #4a148c; margin-bottom: 5px; text-align: center; }
-        p.subtitle { color: #666; font-size: 14px; text-align: center; margin-bottom: 25px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        .invoice-box { background: #f8f9fa; border: 1px dashed #764ba2; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
-        .invoice-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
-        .total-row { border-top: 1px solid #ddd; padding-top: 8px; margin-top: 8px; font-weight: bold; font-size: 16px; color: #764ba2; }
+        body {
+            background: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+        }
+
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 30px 60px -15px rgba(51, 65, 85, 0.3);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 45px 0 22px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* High Fidelity Application Mini Navbar Component */
+        .app-nav {
+            background: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+        }
+        .app-nav h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-nav h2 i {
+            color: #10b981;
+        }
+
+        /* Main Container Content Panel Layout */
+        .content-body {
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header-title {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 2px;
+        }
+        .header-desc {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        /* Neumorphic Invoice Details Card Box */
+        .invoice-box { 
+            background: #ffffff; 
+            border: 2px dashed #cbd5e1; 
+            padding: 16px; 
+            border-radius: 18px; 
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.02);
+        }
+        .invoice-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 10px; 
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .invoice-row:last-of-type {
+            margin-bottom: 0;
+        }
+        .total-row { 
+            border-top: 1px solid #e2e8f0; 
+            padding-top: 10px; 
+            margin-top: 10px; 
+            font-weight: 800; 
+            font-size: 15px; 
+            color: #0f172a; 
+        }
+        .total-price {
+            color: #10b981;
+        }
         
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 6px; color: #555; }
-        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; transition: border 0.3s; }
-        input:focus { border-color: #764ba2; outline: none; }
+        /* Form Inputs & Fields Styles */
+        .form-group { margin-bottom: 16px; }
+        label { 
+            display: block; 
+            margin-bottom: 6px; 
+            font-size: 11px; 
+            font-weight: 800; 
+            color: #94a3b8; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
         
-        .inline-inputs { display: flex; gap: 15px; }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
         
-        .btn-pay { display: block; width: 100%; background: #2e7d32; color: white; border: none; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: background 0.2s; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2); }
-        .btn-pay:hover { background: #1b5e20; }
-        #pay-message { text-align: center; margin-top: 15px; font-weight: bold; }
+        input { 
+            width: 100%; 
+            padding: 12px 14px 12px 40px; 
+            border: 2px solid #e2e8f0; 
+            background: #ffffff;
+            border-radius: 14px; 
+            font-size: 14px; 
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.2s ease; 
+        }
+        input:focus { 
+            border-color: #3b82f6; 
+            outline: none; 
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        input[readonly] {
+            background: #f8fafc;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+        
+        .inline-inputs { display: flex; gap: 12px; }
+        
+        /* Colorful 3D Pop Out Payment Execution Action Button */
+        .btn-pay { 
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%; 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            border-radius: 18px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            box-shadow: 0 5px 0 #047857, 0 12px 20px rgba(16, 185, 129, 0.25);
+            transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 0.5px;
+        }
+        .btn-pay:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #047857, 0 15px 24px rgba(16, 185, 129, 0.35);
+        }
+        .btn-pay:active { 
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #047857, 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #pay-message { 
+            text-align: center; 
+            margin-top: 15px; 
+            font-weight: 700; 
+            font-size: 13px; 
+            line-height: 1.4;
+        }
     </style>
 </head>
 <body>
 
-<div class="payment-container">
-    <h2>University Fees</h2>
-    <p class="subtitle">Secure Mock Payment Gateway</p>
-    
-    <div class="invoice-box">
-        <div class="invoice-row"><span>Tuition Fee Base</span> <span>$1,200.00</span></div>
-        <div class="invoice-row"><span>Course Lab Electives (3)</span> <span>$300.00</span></div>
-        <div class="total-row invoice-row"><span>Total Payable:</span> <span>$1,500.00</span></div>
-    </div>
-
-    <form id="paymentForm">
-        <div class="form-group">
-            <label for="cardname">Cardholder Name</label>
-            <input type="text" id="cardname" value="{{ name }}" required readonly>
-        </div>
-        <div class="form-group">
-            <label for="cardnum">Card Number</label>
-            <input type="text" id="cardnum" placeholder="4111 2222 3333 4444" maxlength="19" required>
-        </div>
-        <div class="inline-inputs">
-            <div class="form-group" style="flex: 2;">
-                <label for="exp">Expiry Date</label>
-                <input type="text" id="exp" placeholder="MM/YY" maxlength="5" required>
-            </div>
-            <div class="form-group" style="flex: 1;">
-                <label for="cvv">CVV</label>
-                <input type="password" id="cvv" placeholder="123" maxlength="3" required>
-            </div>
-        </div>
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
         
-        <button type="submit" class="btn-pay">Authorize Payment ($1,500.00)</button>
-    </form>
-    <div id="pay-message"></div>
+        <!-- Application Top Navigation Bar -->
+        <div class="app-nav">
+            <h2><i class="fa-solid fa-shield-halved"></i> Secure Checkout</h2>
+        </div>
+
+        <!-- Main Form Content Body Wrapper -->
+        <div class="content-body">
+            <h2 class="header-title">University Fees</h2>
+            <p class="header-desc">Review statements and authorize payment options through encrypted pipelines.</p>
+            
+            <!-- Dynamic Cost Statement Grid Summary -->
+            <div class="invoice-box">
+                <div class="invoice-row"><span>Tuition Fee Base</span> <span>$1,200.00</span></div>
+                <div class="invoice-row"><span>Course Lab Electives (3)</span> <span>$300.00</span></div>
+                <div class="total-row invoice-row"><span>Total Payable</span> <span class="total-price">$1,500.00</span></div>
+            </div>
+
+            <!-- Encrypted Data Entry Handling Form -->
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="cardname">Cardholder Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="cardname" value="{{ name }}" required readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardnum">Card Number</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <input type="text" id="cardnum" placeholder="4111 2222 3333 4444" maxlength="19" required>
+                    </div>
+                </div>
+                
+                <div class="inline-inputs">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="exp">Expiry Date</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <input type="text" id="exp" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cvv">CVV</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-pay">
+                    <i class="fa-solid fa-lock"></i> Authorize Payment
+                </button>
+            </form>
+            
+            <!-- Status notifications are programmatically injected here -->
+            <div id="pay-message"></div>
+        </div>
+
+    </div>
 </div>
 
 <script>
+    // Format card input automatically for fluid visual typing feedback
+    document.getElementById('cardnum').addEventListener('input', function (e) {
+        e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    // Format expiration entries automatically
+    document.getElementById('exp').addEventListener('input', function (e) {
+        let val = e.target.value.replace(/[^\d]/g, '');
+        if (val.length >= 2) {
+            e.target.value = val.slice(0, 2) + '/' + val.slice(2, 4);
+        } else {
+            e.target.value = val;
+        }
+    });
+
     document.getElementById('paymentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const msg = document.getElementById('pay-message');
-        msg.style.color = "blue";
-        msg.innerText = "Processing secure transaction...";
+        msg.style.color = "#2563eb";
+        msg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing secure transaction...';
 
         try {
             const response = await fetch('/api/process-payment', {
@@ -78,16 +321,16 @@
             });
 
             if (response.ok) {
-                msg.style.color = "green";
-                msg.innerText = "✔ Payment Approved! Generating Receipt...";
+                msg.style.color = "#16a34a";
+                msg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Payment Approved! Generating Receipt...';
                 setTimeout(() => { window.location.href = '/registration-receipt'; }, 2000);
             } else {
-                msg.style.color = "red";
-                msg.innerText = "Transaction failed. Please try again.";
+                msg.style.color = "#ef4444";
+                msg.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Transaction failed. Please try again.';
             }
         } catch (err) {
-            msg.style.color = "red";
-            msg.innerText = "Gateway error.";
+            msg.style.color = "#ef4444";
+            msg.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Gateway handshake error.';
         }
     });
 </script>

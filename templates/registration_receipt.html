@@ -4,78 +4,336 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration Acknowledgement</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f0f2f5; color: #333; min-height: 100vh; padding: 40px 20px; }
-        .receipt-card { max-width: 650px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 8px solid #764ba2; }
-        .success-header { text-align: center; margin-bottom: 30px; }
-        .success-icon { font-size: 48px; color: #2e7d32; margin-bottom: 10px; }
-        h2 { color: #4a148c; }
-        .meta-text { color: #666; font-size: 14px; margin-top: 5px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        .section-title { font-weight: bold; color: #764ba2; border-bottom: 2px solid #f0f2f5; padding-bottom: 5px; margin: 25px 0 15px 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .info-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
-        .info-label { color: #666; font-weight: 500; }
-        .info-value { color: #111; font-weight: bold; }
-        
-        .course-list { background: #fafdff; border: 1px solid #e0f2fe; padding: 15px 20px; border-radius: 8px; list-style-type: square; }
-        .course-list li { margin-bottom: 8px; font-weight: 500; color: #0369a1; }
-        .course-list li:last-child { margin-bottom: 0; }
-        
-        .btn-group { display: flex; gap: 15px; margin-top: 35px; }
-        .btn { flex: 1; text-align: center; padding: 12px; border-radius: 6px; font-weight: bold; text-decoration: none; cursor: pointer; border: none; font-size: 15px; transition: all 0.2s; }
-        .btn-print { background: #764ba2; color: white; }
-        .btn-print:hover { background: #5e35b1; }
-        .btn-dash { background: #e0e0e0; color: #333; }
-        .btn-dash:hover { background: #d5d5d5; }
-        
+        body {
+            background: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+        }
+
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 30px 60px -15px rgba(51, 65, 85, 0.3);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 45px 0 22px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* High Fidelity Application Mini Navbar Component */
+        .app-nav {
+            background: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+        }
+        .app-nav h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-nav h2 i {
+            color: #16a34a;
+        }
+
+        /* Main Container Content Panel Layout */
+        .content-body {
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Dynamic Success Confirmation Presentation Header */
+        .success-header { 
+            text-align: center; 
+            padding: 10px 0;
+        }
+        .success-icon { 
+            font-size: 48px; 
+            color: #16a34a; 
+            margin-bottom: 8px;
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .success-header h2 { 
+            color: #0f172a; 
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .meta-text { 
+            color: #64748b; 
+            font-size: 12px; 
+            font-weight: 600;
+            margin-top: 2px; 
+        }
+
+        /* Section Title Neumorphic Accent Banners */
+        .section-title { 
+            font-size: 11px;
+            font-weight: 800; 
+            color: #94a3b8; 
+            border-bottom: 2px dashed #e2e8f0; 
+            padding-bottom: 6px; 
+            margin: 10px 0 5px 0; 
+            text-transform: uppercase; 
+            letter-spacing: 0.8px; 
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Info Grid Layout Data Elements */
+        .info-card {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .info-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            font-size: 13px; 
+        }
+        .info-label { 
+            color: #64748b; 
+            font-weight: 600; 
+        }
+        .info-value { 
+            color: #334155; 
+            font-weight: 700; 
+        }
+
+        /* Payment Status Badge Callout */
+        .status-badge {
+            background: #dcfce7; 
+            color: #16a34a; 
+            padding: 4px 12px; 
+            border-radius: 10px; 
+            font-size: 11px; 
+            font-weight: 700;
+            border: 1px solid #bbf7d0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+        }
+
+        /* Course Representation Lists Container */
+        .course-list { 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; 
+            padding: 12px; 
+            border-radius: 18px; 
+            list-style-type: none; 
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.02);
+        }
+        .course-list li { 
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            border-left: 4px solid #16a34a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Dual Action Button Containers */
+        .btn-group { 
+            display: flex; 
+            flex-direction: column;
+            gap: 12px; 
+            margin-top: 15px; 
+        }
+        .btn { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px; 
+            border-radius: 16px; 
+            font-weight: 700; 
+            text-decoration: none; 
+            cursor: pointer; 
+            border: none; 
+            font-size: 14px; 
+            transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            letter-spacing: 0.5px;
+        }
+
+        /* Premium 3D Action Push Button Mechanics */
+        .btn-print { 
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); 
+            color: white; 
+            box-shadow: 0 5px 0 #1e40af, 0 8px 15px rgba(59, 130, 246, 0.2);
+        }
+        .btn-print:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-print:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #1e40af, 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Balanced Secondary 3D Return Button */
+        .btn-dash { 
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); 
+            color: #475569; 
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 5px 0 #cbd5e1, 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .btn-dash:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #cbd5e1, 0 6px 10px rgba(0,0,0,0.05);
+            background: #e2e8f0;
+        }
+        .btn-dash:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #cbd5e1, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Animations */
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Native Print Layout Overrides */
         @media print {
             body { background: white; padding: 0; }
-            .receipt-card { box-shadow: none; border: none; padding: 0; }
-            .btn-group { display: none; }
+            .phone-frame { width: 100%; height: auto; box-shadow: none; border: none; padding: 0; transform: none; }
+            .phone-notch, .app-nav, .btn-group { display: none; }
+            .phone-screen { padding: 0; overflow: visible; background: white; }
+            .info-card, .course-list { border: 1px solid #ccc; box-shadow: none; }
         }
     </style>
 </head>
 <body>
 
-<div class="receipt-card">
-    <div class="success-header">
-        <div class="success-icon">✓</div>
-        <h2>Enrollment Confirmed</h2>
-        <p class="meta-text">Academic Year: 2026 - 2027</p>
-    </div>
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+        
+        <!-- Application Top Navigation Bar -->
+        <div class="app-nav">
+            <h2><i class="fa-solid fa-circle-check"></i> Confirmation</h2>
+        </div>
 
-    <div class="section-title">Student Information</div>
-    <div class="info-row">
-        <span class="info-label">Full Name:</span>
-        <span class="info-value">{{ student.name }}</span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Roll Number:</span>
-        <span class="info-value">{{ student.roll_no }}</span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Department:</span>
-        <span class="info-value">{{ student.course }}</span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Email Address:</span>
-        <span class="info-value">{{ email }}</span>
-    </div>
-<div class="info-row" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #f0f2f5;">
-        <span class="info-label" style="color: #2e7d32; font-weight: bold;">Payment Status:</span>
-        <span class="info-value" style="background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-size: 13px; display: inline-block;">✓ Payment Completed</span>
-    </div>
-    <div class="section-title">Registered Electives</div>
-    <ul class="course-list">
-        {% for course in enrolled_courses %}
-            <li>{{ course }}</li>
-        {% endfor %}
-    </ul>
+        <!-- Scrollable Confirmation Body Components -->
+        <div class="content-body">
+            
+            <div class="success-header">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Enrollment Confirmed</h2>
+                <p class="meta-text">Academic Year: 2026 - 2027</p>
+            </div>
 
-    <div class="btn-group">
-        <button onclick="window.print()" class="btn btn-print">Print Slip</button>
-        <a href="/dashboard" class="btn btn-dash">Go to Dashboard</a>
+            <!-- Student Profile Information Card Block -->
+            <div class="section-title"><i class="fa-solid fa-id-card"></i> Student Information</div>
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">{{ student.name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Roll Number</span>
+                    <span class="info-value">{{ student.roll_no }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Department</span>
+                    <span class="info-value">{{ student.course }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email Address</span>
+                    <span class="info-value">{{ email }}</span>
+                </div>
+                
+                <div class="info-row" style="margin-top: 5px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                    <span class="info-label" style="color: #16a34a; font-weight: 700;">Payment Status</span>
+                    <span class="status-badge">
+                        <i class="fa-solid fa-shield-check"></i> Completed
+                    </span>
+                </div>
+            </div>
+
+            <!-- Programmatically Injected Electives Block -->
+            <div class="section-title"><i class="fa-solid fa-book-bookmark"></i> Registered Electives</div>
+            <ul class="course-list">
+                {% for course in enrolled_courses %}
+                    <li><i class="fa-solid fa-bookmark" style="color:#16a34a;"></i> {{ course }}</li>
+                {% endfor %}
+            </ul>
+
+            <!-- Transaction Control Actions Frame -->
+            <div class="btn-group">
+                <button onclick="window.print()" class="btn btn-print">
+                    <i class="fa-solid fa-print"></i> Print Slip
+                </button>
+                <a href="/dashboard" class="btn btn-dash">
+                    <i class="fa-solid fa-house-user"></i> Go to Dashboard
+                </a>
+            </div>
+            
+        </div>
+
     </div>
 </div>
 

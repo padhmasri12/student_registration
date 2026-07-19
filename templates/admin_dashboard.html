@@ -5,110 +5,323 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Portal - Student Management</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f4f6f9; color: #333; min-height: 100vh; }
-        .navbar { background: #2c3e50; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; }
-        .navbar h2 { font-size: 22px; }
-        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        h3 { margin-bottom: 20px; color: #2c3e50; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; }
         
-        /* Responsive Table */
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
-        th, td { padding: 12px 15px; border-bottom: 1px solid #e0e0e0; font-size: 14px; }
-        th { background-color: #f8f9fa; font-weight: bold; color: #555; }
+        /* Simulated Android Phone Container (No side borders) */
+        body { 
+            background: #f1f5f9; 
+            color: #1e293b; 
+            min-height: 100vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .phone-frame {
+            width: 412px;
+            height: 917px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 3D Vibrant Gradient Header */
+        .navbar { 
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            padding: 24px 20px; 
+            display: flex; 
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start; 
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(29, 78, 216, 0.2);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        .navbar h2 { 
+            font-size: 20px; 
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #bfdbfe;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
         
-        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
-        .badge-paid { background: #e8f5e9; color: #2e7d32; }
-        .badge-unpaid { background: #ffebee; color: #c62828; }
+        /* Mobile Content Container */
+        .container { 
+            width: 100%; 
+            padding: 20px 16px; 
+            flex: 1;
+        }
+
+        h3 { 
+            margin-bottom: 16px; 
+            color: #0f172a; 
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
         
-        .action-btn { background: #3498db; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; transition: background 0.2s; }
-        .action-btn:hover { background: #2980b9; }
-        .no-data { text-align: center; color: #888; padding: 30px; }
+        /* 3D Modern Student Profile Cards (Replaces wide horizontal tables) */
+        .student-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .student-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 
+                0 10px 15px -3px rgba(0, 0, 0, 0.02),
+                0 4px 6px -4px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .student-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Top row details */
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .roll-badge {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #dbeafe;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .dept-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6d28d9;
+            background: #f3e8ff;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        /* Middle row details */
+        .card-body-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .student-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .student-email {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .electives-box {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 6px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        /* Bottom Status Row */
+        .card-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+        
+        /* Depth-Styled Status Badges */
+        .badge { 
+            display: inline-block; 
+            padding: 5px 10px; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            font-size: 11px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .badge-paid { 
+            background: #dcfce7; 
+            color: #166534; 
+            border: 1px solid #bbf7d0;
+        }
+        .badge-unpaid { 
+            background: #fee2e2; 
+            color: #991b1b; 
+            border: 1px solid #fca5a5;
+        }
+        
+        .sys-status {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0284c7;
+        }
+
+        /* High-Contrast Tactile 3D Action Button */
+        .action-btn { 
+            width: 100%;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
+            color: white; 
+            border: none; 
+            padding: 12px 14px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            font-weight: 600; 
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 
+                0 4px 10px rgba(29, 78, 216, 0.2),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .action-btn:hover { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+            box-shadow: 
+                0 6px 14px rgba(29, 78, 216, 0.25),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 
+                0 1px 2px rgba(29, 78, 216, 0.1),
+                inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .no-data-card { 
+            text-align: center; 
+            color: #94a3b8; 
+            padding: 40px 20px; 
+            font-style: italic;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px dashed #cbd5e1;
+        }
     </style>
 </head>
 <body>
 
-<div class="navbar">
-    <h2>University Administration Portal</h2>
-    <span style="font-weight: bold; color: #bdc3c7;">Role: Controller of Admissions</span>
-</div>
+<div class="phone-frame">
+    <div class="navbar">
+        <h2>University Administration Portal</h2>
+        <span>Role: Controller of Admissions</span>
+    </div>
 
-<div class="container">
-    <div class="card">
+    <div class="container">
         <h3>Master Student Enrollment Roster</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Roll No</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Dept</th>
-                    <th>Selected Electives</th>
-                    <th>Payment</th>
-                    <th>System Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% if students %}
-                    {% for email, data in students.items() %}
-                    <tr>
-                        <td><strong>{{ data.roll_no }}</strong></td>
-                        <td>{{ data.name }}</td>
-                        <td>{{ email }}</td>
-                        <td>{{ data.course }}</td>
-                        <td>
+        
+        <div class="student-grid">
+            {% if students %}
+                {% for email, data in students.items() %}
+                <div class="student-card">
+                    <div class="card-header-row">
+                        <span class="roll-badge"># {{ data.roll_no }}</span>
+                        <span class="dept-badge">{{ data.course }}</span>
+                    </div>
+
+                    <div class="card-body-info">
+                        <div class="student-name">{{ data.name }}</div>
+                        <div class="student-email">{{ email }}</div>
+                        
+                        <div class="electives-box">
+                            <strong>Electives:</strong> 
                             {% if data.enrolled_courses %}
-                                <span style="font-size: 12px; color: #555;">{{ data.enrolled_courses | join(', ') }}</span>
+                                {{ data.enrolled_courses | join(', ') }}
                             {% else %}
-                                <em style="color: #aaa;">None Selected</em>
+                                <em style="color: #94a3b8;">None Selected</em>
                             {% endif %}
-                        </td>
-                        <td>
+                        </div>
+                    </div>
+
+                    <div class="card-status-row">
+                        <div>
                             {% if data.payment_status == 'PAID' %}
                                 <span class="badge badge-paid">PAID</span>
                             {% else %}
                                 <span class="badge badge-unpaid">UNPAID</span>
                             {% endif %}
-                        </td>
-                        <td>
-                            <span id="status-{{ data.roll_no }}" style="font-weight: 600;">{{ data.status }}</span>
-                        </td>
-                        
-                        <td>
-                            <a href="/admin/review/{{ email }}" class="action-btn" style="text-decoration: none; display: inline-block;">Review & Approve</a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <td colspan="8" class="no-data">No student accounts registered in the database yet.</td>
-                    </tr>
-                {% endif %}
-            </tbody>
-        </table>
+                        </div>
+                        <div class="sys-status">
+                            Status: <span id="status-{{ data.roll_no }}">{{ data.status }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Triggers API first, then navigates to next screen -->
+                    <!-- Direct dynamic navigation link -->
+                    <!-- Direct dynamic navigation link -->
+                    <button class="action-btn" onclick="goToApproval('{{ email }}')">
+                        Approve Profile ➔
+                    </button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-data-card">
+                    No student accounts registered in the database yet.
+                </div>
+            {% endif %}
+        </div>
     </div>
 </div>
 
 <script>
-    async function approveStudent(email, rollNo) {
-        try {
-            const response = await fetch('/api/admin/approve', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email })
-            });
-            
-            if (response.ok) {
-                document.getElementById(`status-${rollNo}`).innerText = 'Approved';
-                alert('Student application successfully approved and closed!');
-            } else {
-                alert('Failed to update status.');
-            }
-        } catch (err) {
-            alert('Server error.');
-        }
+    function goToApproval(email) {
+        // Matches your exact Flask route rule: /admin/review/<email>
+        window.location.href = `/admin/review/${encodeURIComponent(email)}`;
     }
 </script>
 </body>

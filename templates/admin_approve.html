@@ -4,78 +4,290 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review & Final Approval</title>
+    <!-- FontAwesome for Premium 3D Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f4f6f9; color: #333; padding: 40px 20px; }
-        .review-container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-        h2 { color: #2c3e50; margin-bottom: 25px; text-align: center; border-bottom: 2px solid #f4f6f9; padding-bottom: 15px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         
-        .field-group { margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 15px; }
-        .field-label { color: #777; font-weight: 500; }
-        .field-value { font-weight: bold; color: #111; }
-        
-        .courses-box { background: #f8f9fa; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; margin: 20px 0; }
-        .courses-box h4 { margin-bottom: 8px; color: #2c3e50; font-size: 14px; text-transform: uppercase; }
-        .courses-box ul { list-style: inside square; color: #4a5568; font-size: 14px; }
-        
-        .status-banner { text-align: center; padding: 12px; border-radius: 6px; font-weight: bold; margin-bottom: 25px; }
-        .status-pending { background: #fff9db; color: #f59f00; }
-        .status-approved { background: #e8f5e9; color: #2e7d32; }
+        body { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
+            color: #334155; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden;
+        }
 
-        .action-row { display: flex; gap: 15px; margin-top: 30px; }
-        .btn { flex: 1; padding: 14px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: background 0.2s; }
-        .btn-approve { background: #2e7d32; color: white; }
-        .btn-approve:hover { background: #1b5e20; }
-        .btn-back { background: #e2e8f0; color: #4a5568; }
-        .btn-back:hover { background: #cbd5e1; }
+        /* 412x917 Mobile Canvas Area without the physical outer frame shell */
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 917px;
+            background: #ffffff;
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Phone Camera Notch hidden completely */
+        .phone-notch {
+            display: none;
+        }
+
+        /* Phone Screen Content Panel filling the full 412x917 area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8fafc;
+            border-radius: 0px;
+            overflow-y: auto;
+            position: relative;
+            padding: 35px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hide screen scrollbars for clean UI */
+        .phone-screen::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* Header UI Styles with 3D Text Effect */
+        h2 { 
+            color: #1e293b; 
+            font-size: 22px;
+            margin: 15px 0 20px 0; 
+            text-align: center; 
+            font-weight: 800;
+            text-shadow: 1px 2px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* 3D Neumorphic Status Banner */
+        .status-banner { 
+            text-align: center; 
+            padding: 14px; 
+            border-radius: 16px; 
+            font-weight: 700; 
+            margin-bottom: 25px; 
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .status-pending { 
+            background: #fef9c3; 
+            color: #a16207; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 4px 10px rgba(234, 179, 8, 0.2);
+        }
+        .status-approved { 
+            background: #dcfce7; 
+            color: #15803d; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 4px 10px rgba(34, 197, 94, 0.2);
+        }
+
+        /* 3D Profile Information Cards */
+        .field-group { 
+            background: #ffffff;
+            margin-bottom: 15px; 
+            display: flex; 
+            flex-direction: column;
+            gap: 6px;
+            padding: 14px 18px; 
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+        }
+        .field-group:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        .field-label-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b; 
+            font-weight: 600; 
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .field-label-wrapper i {
+            font-size: 14px;
+            color: #3b82f6;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+        .field-value { font-weight: 700; color: #0f172a; font-size: 15px; word-break: break-all; }
+        
+        /* Electives Styling Container */
+        .courses-box { 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; 
+            padding: 18px; 
+            border-radius: 16px; 
+            margin: 10px 0 25px 0; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .courses-box h4 { 
+            margin-bottom: 12px; 
+            color: #1e293b; 
+            font-size: 13px; 
+            text-transform: uppercase; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+        .courses-box h4 i { color: #8b5cf6; }
+        .courses-box ul { list-style: none; }
+        .courses-box li {
+            padding: 8px 12px;
+            background: #f8fafc;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+            border-left: 3px solid #8b5cf6;
+        }
+        
+        /* 3D Button Layout UI */
+        .action-row { 
+            display: flex; 
+            flex-direction: column;
+            gap: 12px; 
+            margin-top: auto; 
+            padding-bottom: 10px;
+        }
+        .btn { 
+            width: 100%; 
+            padding: 16px; 
+            border: none; 
+            border-radius: 16px; 
+            font-weight: 700; 
+            font-size: 15px; 
+            cursor: pointer; 
+            text-align: center; 
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Neumorphic 3D Pop Out Back Button */
+        .btn-back { 
+            background: #e2e8f0; 
+            color: #475569; 
+            box-shadow: 0 4px 0 #cbd5e1, 0 8px 10px rgba(0,0,0,0.05);
+        }
+        .btn-back:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #cbd5e1, 0 10px 14px rgba(0,0,0,0.08);
+            background: #f1f5f9;
+        }
+        .btn-back:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #cbd5e1, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Neumorphic 3D Pop Out Approve Button */
+        .btn-approve { 
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); 
+            color: white; 
+            box-shadow: 0 4px 0 #15803d, 0 8px 15px rgba(34, 197, 94, 0.3);
+        }
+        .btn-approve:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #15803d, 0 12px 20px rgba(34, 197, 94, 0.4);
+        }
+        .btn-approve:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #15803d, 0 2px 4px rgba(0,0,0,0.2);
+        }
     </style>
 </head>
 <body>
 
-<div class="review-container">
-    <h2>Dossier Final Review</h2>
-    
-    <div class="status-banner {% if student.status == 'Approved' %}status-approved{% else %}status-pending{% endif %}">
-        Current Application Status: {{ student.status }}
-    </div>
+<!-- Device Mockup Container Wrapper -->
+<div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+        
+        <h2> Final Review </h2>
+        
+        <!-- Status Banner -->
+        <div class="status-banner {% if student.status == 'Approved' %}status-approved{% else %}status-pending{% endif %}">
+            {% if student.status == 'Approved' %}
+                <i class="fa-solid fa-circle-check"></i>
+            {% else %}
+                <i class="fa-solid fa-clock-solid fa-circle-notch fa-spin"></i>
+            {% endif %}
+            Status: {{ student.status }}
+        </div>
 
-    <div class="field-group">
-        <span class="field-label">Student Name:</span>
-        <span class="field-value">{{ student.name }}</span>
-    </div>
-    <div class="field-group">
-        <span class="field-label">Roll Number:</span>
-        <span class="field-value">{{ student.roll_no }}</span>
-    </div>
-    <div class="field-group">
-        <span class="field-label">Department:</span>
-        <span class="field-value">{{ student.course }}</span>
-    </div>
-    <div class="field-group">
-        <span class="field-label">Email Context:</span>
-        <span class="field-value">{{ email }}</span>
-    </div>
-    <div class="field-group">
-        <span class="field-label">Tuition Ledger:</span>
-        <span class="field-value" style="color: {% if student.payment_status == 'PAID' %}#2e7d32{% else %}#c62828{% endif %};">
-            {{ student.payment_status | default('UNPAID') }}
-        </span>
-    </div>
+        <!-- Student Data List with 3D Pop icons -->
+        <div class="field-group">
+            <div class="field-label-wrapper"><i class="fa-solid fa-user"></i> Student Name</div>
+            <span class="field-value">{{ student.name }}</span>
+        </div>
+        
+        <div class="field-group">
+            <div class="field-label-wrapper"><i class="fa-solid fa-id-card"></i> Roll Number</div>
+            <span class="field-value">{{ student.roll_no }}</span>
+        </div>
+        
+        <div class="field-group">
+            <div class="field-label-wrapper"><i class="fa-solid fa-graduation-cap"></i> Department</div>
+            <span class="field-value">{{ student.course }}</span>
+        </div>
+        
+        <div class="field-group">
+            <div class="field-label-wrapper"><i class="fa-solid fa-envelope"></i> Email Context</div>
+            <span class="field-value">{{ email }}</span>
+        </div>
+        
+        <div class="field-group">
+            <div class="field-label-wrapper"><i class="fa-solid fa-wallet"></i> Tuition Ledger</div>
+            <span class="field-value" style="color: {% if student.payment_status == 'PAID' %}#16a34a{% else %}#dc2626{% endif %};">
+                <i class="fa-solid {% if student.payment_status == 'PAID' %}fa-money-bill-check{% else %}fa-circle-exclamation{% endif %}" style="color: inherit; font-size: 14px; margin-right: 2px;"></i>
+                {{ student.payment_status | default('UNPAID') }}
+            </span>
+        </div>
 
-    <div class="courses-box">
-        <h4>Selected Electives</h4>
-        <ul>
-            {% for c in student.enrolled_courses %}
-                <li>{{ c }}</li>
-            {% endfor %}
-        </ul>
-    </div>
+        <!-- Electives Checklist Section -->
+        <div class="courses-box">
+            <h4><i class="fa-solid fa-book-bookmark"></i> Selected Electives</h4>
+            <ul>
+                {% for c in student.enrolled_courses %}
+                    <li><i class="fa-solid fa-check" style="font-size: 11px; margin-right: 6px; color: #8b5cf6;"></i> {{ c }}</li>
+                {% endfor %}
+            </ul>
+        </div>
 
-    <div class="action-row">
-        <a href="/admin/dashboard" class="btn btn-back">Back to Roster</a>
-        {% if student.status != 'Approved' %}
-            <button onclick="issueFinalApproval()" class="btn btn-approve">Issue Final Approval</button>
-        {% endif %}
+        <!-- 3D Tactile Interactive Buttons Section -->
+        <div class="action-row">
+            <a href="/admin/dashboard" class="btn btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Back to Roster
+            </a>
+            {% if student.status != 'Approved' %}
+                <button onclick="issueFinalApproval()" class="btn btn-approve">
+                    <i class="fa-solid fa-stamp"></i> Issue Final Approval
+                </button>
+            {% endif %}
+        </div>
+        
     </div>
 </div>
 
