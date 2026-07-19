@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Sign Up</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            transition: transform 0.3s ease;
+        }
+        .form-container:hover { transform: translateY(-5px); }
+        h2 { text-align: center; color: #4a148c; margin-bottom: 8px; font-size: 28px; }
+        p.subtitle { text-align: center; color: #777; margin-bottom: 24px; font-size: 14px; }
+        .input-group { margin-bottom: 18px; position: relative; }
+        label { display: block; margin-bottom: 6px; color: #333; font-weight: 600; font-size: 14px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus { border-color: #667eea; }
+        .btn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.5);
+            background: linear-gradient(to right, #5a71df, #6b4097);
+        }
+        .footer-text { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+        .footer-text a { color: #764ba2; text-decoration: none; font-weight: bold; }
+        .footer-text a:hover { text-decoration: underline; }
+        #message { text-align: center; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join the student registration system</p>
+    
+    <form id="signupForm">
+        <div class="input-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" required>
+        </div>
+        <div class="input-group">
+            <label for="rollNo">Roll Number / Student ID</label>
+            <input type="text" id="rollNo" placeholder="STU12345" required>
+        </div>
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="name@university.com" required>
+        </div>
+        <div class="input-group">
+            <label for="course">Department / Course</label>
+            <select id="course" required>
+                <option value="" disabled selected>Choose your department</option>
+                <option value="CSE">Computer Science & Engineering</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="IT">Information Technology</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn">Register Student</button>
+    </form>
+    
+    <div id="message"></div>
+    <p class="footer-text">Already registered? <a href="/login">Login here</a></p>
+</div>
+
+<script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('message');
+        msg.style.color = "orange";
+        msg.innerText = "Processing registration...";
+
+        const payload = {
+            name: document.getElementById('fullName').value,
+            roll_no: document.getElementById('rollNo').value,
+            email: document.getElementById('email').value,
+            course: document.getElementById('course').value,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            const response = await fetch('/api/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            
+            if(response.ok) {
+                msg.style.color = "green";
+                msg.innerText = "Registration successful! Redirecting...";
+                setTimeout(() => { window.location.href = '/login'; }, 2000);
+            } else {
+                msg.style.color = "red";
+                msg.innerText = data.error || "Signup failed.";
+            }
+        } catch (err) {
+            msg.style.color = "red";
+            msg.innerText = "Server connection error.";
+        }
+    });
+</script>
+</body>
+</html>

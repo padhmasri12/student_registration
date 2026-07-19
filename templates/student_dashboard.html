@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f0f2f5; color: #333; min-height: 100vh; }
+        
+        /* Navbar Styling */
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .navbar h2 { font-size: 22px; }
+        .logout-btn { background: rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+        .logout-btn:hover { background: rgba(255,255,255,0.4); }
+
+        /* Container Layout */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .welcome-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .welcome-card h1 { color: #4a148c; margin-bottom: 5px; }
+        
+        /* Dashboard Grid Cards */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        @media(max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .card h3 { color: #764ba2; margin-bottom: 15px; border-bottom: 2px solid #f0f2f5; padding-bottom: 8px; }
+        
+        /* Profile Info List */
+        .info-group { margin-bottom: 12px; display: flex; justify-content: space-between; font-size: 15px; }
+        .info-label { font-weight: bold; color: #666; }
+        .info-value { color: #111; }
+        
+        /* Status Badge */
+        .badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; background: #ffeeba; color: #856404; }
+        
+        .action-btn { display: block; text-align: center; background: #667eea; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px; transition: background 0.3s; }
+        .action-btn:hover { background: #5a71df; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>University Portal</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="container">
+    <div class="welcome-card">
+        <h1>Welcome, {{ student.name }}!</h1>
+        <p>Manage your university registration profile and courses here.</p>
+    </div>
+
+    <div class="grid">
+        <!-- Profile details card -->
+        <div class="card">
+            <h3>Student Profile</h3>
+            <div class="info-group">
+                <span class="info-label">Roll Number:</span>
+                <span class="info-value">{{ student.roll_no }}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Email:</span>
+                <span class="info-value">{{ email }}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Department:</span>
+                <span class="info-value">
+                    {% if student.course == 'CSE' %}Computer Science & Engineering
+                    {% elif student.course == 'ECE' %}Electronics & Communication
+                    {% elif student.course == 'IT' %}Information Technology
+                    {% else %}{{ student.course }}{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- System Status & Enrolled Courses Card -->
+        <div class="card">
+            <h3>Registration & Courses</h3>
+            <div class="info-group" style="margin-top: 10px;">
+                <span class="info-label">Current Status:</span>
+                <span class="badge">{{ student.status }}</span>
+            </div>
+            
+            <hr style="border: 0; border-top: 2px solid #f0f2f5; margin: 20px 0;">
+
+            <h4>Enrolled Subjects:</h4>
+            {% if enrolled_courses %}
+                <ul style="margin-top: 10px; padding-left: 20px; color: #333; line-height: 1.6;">
+                    {% for course in enrolled_courses %}
+                        <li><strong>{{ course }}</strong></li>
+                    {% endfor %}
+                </ul>
+                <p style="margin-top: 15px; font-size: 13px; color: green; font-weight: bold;">✓ 3 Courses successfully locked for this semester.</p>
+            {% else %}
+                <p style="margin: 10px 0; color: #cc0000; font-size: 14px;">⚠️ No courses selected yet!</p>
+                <a href="/enroll-courses" class="action-btn">Proceed to Course Selection</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Final Approval</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f4f6f9; color: #333; padding: 40px 20px; }
+        .review-container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        h2 { color: #2c3e50; margin-bottom: 25px; text-align: center; border-bottom: 2px solid #f4f6f9; padding-bottom: 15px; }
+        
+        .field-group { margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 15px; }
+        .field-label { color: #777; font-weight: 500; }
+        .field-value { font-weight: bold; color: #111; }
+        
+        .courses-box { background: #f8f9fa; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; margin: 20px 0; }
+        .courses-box h4 { margin-bottom: 8px; color: #2c3e50; font-size: 14px; text-transform: uppercase; }
+        .courses-box ul { list-style: inside square; color: #4a5568; font-size: 14px; }
+        
+        .status-banner { text-align: center; padding: 12px; border-radius: 6px; font-weight: bold; margin-bottom: 25px; }
+        .status-pending { background: #fff9db; color: #f59f00; }
+        .status-approved { background: #e8f5e9; color: #2e7d32; }
+
+        .action-row { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { flex: 1; padding: 14px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: background 0.2s; }
+        .btn-approve { background: #2e7d32; color: white; }
+        .btn-approve:hover { background: #1b5e20; }
+        .btn-back { background: #e2e8f0; color: #4a5568; }
+        .btn-back:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body>
+
+<div class="review-container">
+    <h2>Dossier Final Review</h2>
+    
+    <div class="status-banner {% if student.status == 'Approved' %}status-approved{% else %}status-pending{% endif %}">
+        Current Application Status: {{ student.status }}
+    </div>
+
+    <div class="field-group">
+        <span class="field-label">Student Name:</span>
+        <span class="field-value">{{ student.name }}</span>
+    </div>
+    <div class="field-group">
+        <span class="field-label">Roll Number:</span>
+        <span class="field-value">{{ student.roll_no }}</span>
+    </div>
+    <div class="field-group">
+        <span class="field-label">Department:</span>
+        <span class="field-value">{{ student.course }}</span>
+    </div>
+    <div class="field-group">
+        <span class="field-label">Email Context:</span>
+        <span class="field-value">{{ email }}</span>
+    </div>
+    <div class="field-group">
+        <span class="field-label">Tuition Ledger:</span>
+        <span class="field-value" style="color: {% if student.payment_status == 'PAID' %}#2e7d32{% else %}#c62828{% endif %};">
+            {{ student.payment_status | default('UNPAID') }}
+        </span>
+    </div>
+
+    <div class="courses-box">
+        <h4>Selected Electives</h4>
+        <ul>
+            {% for c in student.enrolled_courses %}
+                <li>{{ c }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="action-row">
+        <a href="/admin/dashboard" class="btn btn-back">Back to Roster</a>
+        {% if student.status != 'Approved' %}
+            <button onclick="issueFinalApproval()" class="btn btn-approve">Issue Final Approval</button>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    async function issueFinalApproval() {
+        try {
+            const response = await fetch('/api/admin/approve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: "{{ email }}" })
+            });
+            
+            if (response.ok) {
+                alert('✔ Dossier officially authorized and closed!');
+                window.location.reload();
+            } else {
+                alert('Authorization failed.');
+            }
+        } catch (err) {
+            alert('Server network error.');
+        }
+    }
+</script>
+</body>
+</html>

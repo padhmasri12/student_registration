@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Acknowledgement</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f0f2f5; color: #333; min-height: 100vh; padding: 40px 20px; }
+        .receipt-card { max-width: 650px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 8px solid #764ba2; }
+        .success-header { text-align: center; margin-bottom: 30px; }
+        .success-icon { font-size: 48px; color: #2e7d32; margin-bottom: 10px; }
+        h2 { color: #4a148c; }
+        .meta-text { color: #666; font-size: 14px; margin-top: 5px; }
+        
+        .section-title { font-weight: bold; color: #764ba2; border-bottom: 2px solid #f0f2f5; padding-bottom: 5px; margin: 25px 0 15px 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+        .info-label { color: #666; font-weight: 500; }
+        .info-value { color: #111; font-weight: bold; }
+        
+        .course-list { background: #fafdff; border: 1px solid #e0f2fe; padding: 15px 20px; border-radius: 8px; list-style-type: square; }
+        .course-list li { margin-bottom: 8px; font-weight: 500; color: #0369a1; }
+        .course-list li:last-child { margin-bottom: 0; }
+        
+        .btn-group { display: flex; gap: 15px; margin-top: 35px; }
+        .btn { flex: 1; text-align: center; padding: 12px; border-radius: 6px; font-weight: bold; text-decoration: none; cursor: pointer; border: none; font-size: 15px; transition: all 0.2s; }
+        .btn-print { background: #764ba2; color: white; }
+        .btn-print:hover { background: #5e35b1; }
+        .btn-dash { background: #e0e0e0; color: #333; }
+        .btn-dash:hover { background: #d5d5d5; }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .receipt-card { box-shadow: none; border: none; padding: 0; }
+            .btn-group { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="receipt-card">
+    <div class="success-header">
+        <div class="success-icon">✓</div>
+        <h2>Enrollment Confirmed</h2>
+        <p class="meta-text">Academic Year: 2026 - 2027</p>
+    </div>
+
+    <div class="section-title">Student Information</div>
+    <div class="info-row">
+        <span class="info-label">Full Name:</span>
+        <span class="info-value">{{ student.name }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Roll Number:</span>
+        <span class="info-value">{{ student.roll_no }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Department:</span>
+        <span class="info-value">{{ student.course }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Email Address:</span>
+        <span class="info-value">{{ email }}</span>
+    </div>
+<div class="info-row" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #f0f2f5;">
+        <span class="info-label" style="color: #2e7d32; font-weight: bold;">Payment Status:</span>
+        <span class="info-value" style="background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-size: 13px; display: inline-block;">✓ Payment Completed</span>
+    </div>
+    <div class="section-title">Registered Electives</div>
+    <ul class="course-list">
+        {% for course in enrolled_courses %}
+            <li>{{ course }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="btn-group">
+        <button onclick="window.print()" class="btn btn-print">Print Slip</button>
+        <a href="/dashboard" class="btn btn-dash">Go to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>
